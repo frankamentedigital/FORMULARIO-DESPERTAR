@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva - Despertar en Altamar</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FF9933 0%, #FFB366 50%, #1E90FF 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2C5F8D 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .header .intro {
+            font-size: 1em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #1E3A5F;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #FF9933;
+        }
+
+        .helper-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #FF9933;
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #FF9933;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #FFF4E6 0%, #FFE6CC 100%);
+            border-left: 4px solid #FF9933;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            color: #1E3A5F;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-box li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+        }
+
+        .terms-box {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            max-height: 500px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .terms-box h4 {
+            color: #1E3A5F;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .terms-box h4:first-child {
+            margin-top: 0;
+        }
+
+        .terms-box p,
+        .terms-box ul {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .terms-box ul {
+            padding-left: 20px;
+        }
+
+        .terms-box li {
+            margin-bottom: 8px;
+        }
+
+        .alert {
+            background: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .submit-section {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2C5F8D 100%);
+            padding: 40px 30px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .submit-btn {
+            background: #FF9933;
+            color: white;
+            padding: 18px 60px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 153, 51, 0.4);
+        }
+
+        .submit-btn:hover {
+            background: #FF8800;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 153, 51, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            background: #1E3A5F;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .final-message h3 {
+            color: #1E3A5F;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ DESPERTAR EN ALTAMAR 🌊</h1>
+            <p class="subtitle">Un viaje de transformación, claridad y reconexión en medio del mar</p>
+            <p class="intro">
+                ¡Querida persona maravillosa! 💛<br>
+                Estás a un paso de vivir una experiencia transformadora. Este es un viaje de reconexión contigo, donde trabajaremos tu espiritualidad, mentalidad y reprogramación interna para que cierres ciclos y arranques con toda la claridad y fuerza.<br><br>
+                <strong>Full day de transformación con 3 Master Coaches en un yate privado 🛟</strong>
+            </p>
+        </div>
+
+        <form id="registrationForm" class="form-content">
+            <!-- SECCIÓN 1: DATOS PERSONALES -->
+            <div class="section">
+                <h2 class="section-title">💛 Cuéntanos de ti</h2>
+                
+                <div class="form-group">
+                    <label>¿Cómo te llamas? <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+                </div>
+
+                <div class="form-group">
+                    <label>Tu DNI/Cédula <span class="required">*</span></label>
+                    <input type="text" id="dni" name="dni" required>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cuál es tu correo? <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
+                    <p class="helper-text">Te enviaremos toda la información aquí</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Tu WhatsApp <span class="required">*</span></label>
+                    <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+51 999 888 777">
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha de nacimiento <span class="required">*</span></label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Desde dónde nos acompañas? <span class="required">*</span></label>
+                    <input type="text" id="ciudad" name="ciudad" required placeholder="Ciudad de residencia">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: PROPÓSITO -->
+            <div class="section">
+                <h2 class="section-title">✨ Conectando con tu propósito</h2>
+                
+                <div class="form-group">
+                    <label>¿Qué te trae a esta experiencia? <span class="required">*</span></label>
+                    <p class="helper-text">Puedes elegir más de una opción</p>
+                    <div class="checkbox-group" id="motivacionGroup">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Ruptura o separación">
+                            <span>Vengo de una ruptura o separación y necesito cerrar ese ciclo</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Trabajo desgastante">
+                            <span>Salgo de un trabajo desgastante y quiero reconectarme</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Maternidad/Paternidad">
+                            <span>La maternidad/paternidad me tiene abrumada</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Perdida sin dirección">
+                            <span>Me siento perdida/o, sin claridad o dirección</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Cerrar ciclos 2025">
+                            <span>Quiero cerrar ciclos y arrancar el 2025 con fuerza</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Espacio para mí">
+                            <span>Necesito un espacio solo para mí</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Transformación personal">
+                            <span>Busco transformación personal profunda</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="motivacion" value="Otro" id="motivacionOtro">
+                            <span>Otro (especificar abajo)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Si elegiste "Otro", cuéntanos un poco más</label>
+                    <textarea id="motivacion_otro_texto" name="motivacion_otro_texto"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Qué esperas llevarte de "Despertar en Altamar"?</label>
+                    <textarea id="expectativas" name="expectativas"></textarea>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: SALUD -->
+            <div class="section">
+                <h2 class="section-title">💚 Cuidando de ti</h2>
+                
+                <div class="form-group">
+                    <label>¿Tienes alguna condición de salud que debamos conocer? <span class="required">*</span></label>
+                    <textarea id="condicion_salud" name="condicion_salud" required placeholder="Escribe 'Ninguna' si no aplica"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Tienes alguna alergia o restricción alimentaria? <span class="required">*</span></label>
+                    <input type="text" id="alergias" name="alergias" required placeholder="Escribe 'Ninguna' si no aplica">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: CONTACTO DE EMERGENCIA -->
+            <div class="section">
+                <h2 class="section-title">🆘 Contacto de emergencia</h2>
+                
+                <div class="form-group">
+                    <label>Nombre de tu contacto de emergencia <span class="required">*</span></label>
+                    <input type="text" id="emergencia_nombre" name="emergencia_nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono de emergencia <span class="required">*</span></label>
+                    <input type="tel" id="emergencia_telefono" name="emergencia_telefono" required>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Quién es esta persona? <span class="required">*</span></label>
+                    <input type="text" id="emergencia_relacion" name="emergencia_relacion" required placeholder="Ej: Madre, Hermano, Esposo/a">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5: QUÉ INCLUYE -->
+            <div class="section">
+                <h2 class="section-title">🎁 Lo que incluye tu experiencia</h2>
+                
+                <div class="info-box">
+                    <h3>Tu día completo incluye:</h3>
+                    <ul>
+                        <li>🚐 Movilidad privada ida y vuelta</li>
+                        <li>⚓️ Entrenamiento en yate de lujo en altamar</li>
+                        <li>👩‍🏫 Sesiones con 3 Master Coaches</li>
+                        <li>🍽️ Almuerzo en restaurante</li>
+                        <li>🥂 Piqueos y bebidas a bordo</li>
+                        <li>🎁 Regalo sorpresa</li>
+                        <li>🎥 Registro audiovisual</li>
+                        <li>💫 Hipnosis grupal</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: TÉRMINOS -->
+            <div class="section">
+                <h2 class="section-title">📋 Términos y condiciones</h2>
+                
+                <div class="terms-box">
+                    <h4>1. PAGO Y RESERVAS</h4>
+                    <ul>
+                        <li>Tu espacio queda confirmado cuando el pago está acreditado</li>
+                        <li>El pago es por adelantado</li>
+                    </ul>
+
+                    <h4>2. CANCELACIONES</h4>
+                    <div class="alert">⚠️ No hay devoluciones</div>
+                    <ul>
+                        <li>Si cancelas con 48 horas de anticipación, puedes transferir tu espacio</li>
+                        <li>Si no llegas: sin reembolso</li>
+                    </ul>
+
+                    <h4>3. SALUD Y BIENESTAR</h4>
+                    <ul>
+                        <li>NO entregamos medicamentos</li>
+                        <li>Eres responsable de tu medicación personal</li>
+                    </ul>
+
+                    <h4>4. SEGURIDAD</h4>
+                    <ul>
+                        <li>Debes seguir instrucciones del capitán</li>
+                        <li>Cuida tus objetos personales</li>
+                    </ul>
+
+                    <h4>5. PUNTUALIDAD</h4>
+                    <ul>
+                        <li>Estar a la hora pactada</li>
+                        <li>El yate zarpa puntual</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-item" style="background: #FFF4E6; padding: 15px; border-radius: 10px;">
+                        <input type="checkbox" id="acepto_terminos" name="acepto_terminos" required>
+                        <span><strong>✅ Acepto los términos y condiciones</strong> <span class="required">*</span></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-item" style="background: #E8F5E9; padding: 15px; border-radius: 10px;">
+                        <input type="checkbox" id="declaracion_salud" name="declaracion_salud" required>
+                        <span><strong>💚 Confirmo estar en condiciones adecuadas</strong> <span class="required">*</span></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 7: ADICIONAL -->
+            <div class="section">
+                <h2 class="section-title">✨ Últimos detalles</h2>
+                
+                <div class="form-group">
+                    <label>¿Cómo te enteraste? <span class="required">*</span></label>
+                    <select id="como_enteraste" name="como_enteraste" required>
+                        <option value="">Selecciona</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Recomendación">Recomendación</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Quién te recomendó?</label>
+                    <input type="text" id="quien_recomendo" name="quien_recomendo">
+                </div>
+
+                <div class="form-group">
+                    <label>Comentarios adicionales</label>
+                    <textarea id="comentarios" name="comentarios"></textarea>
+                </div>
+            </div>
+
+            <!-- MENSAJE FINAL -->
+            <div class="final-message">
+                <h3>✨ Estamos muy felices de tenerte a bordo 💛</h3>
+                <p>🌊 Equipo Despertar en Altamar 🌊</p>
+            </div>
+
+            <!-- BOTÓN -->
+            <div class="submit-section">
+                <p style="color: white; margin-bottom: 20px;">
+                    Al hacer clic, se descargará tu registro en PDF
+                </p>
+                <button type="button" onclick="generarPDF()" class="submit-btn">💾 DESCARGAR PDF</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <p><strong>Despertar en Altamar 🌊</strong></p>
+            <p>Nathaly Prado | Claudia Martínez | Diana Cruz</p>
+            <p>📱 WhatsApp: 969 373 610</p>
+        </div>
+    </div>
+
+    <script>
+        function generarPDF() {
+            // Verificar que jsPDF está cargado
+            if (typeof window.jspdf === 'undefined') {
+                alert('Error: La biblioteca PDF no se ha cargado. Por favor recarga la página.');
+                return;
+            }
+
+            // Validar formulario
+            const form = document.getElementById('registrationForm');
+            if (!form.checkValidity()) {
+                alert('Por favor completa todos los campos obligatorios marcados con *');
+                form.reportValidity();
+                return;
+            }
+
+            // Validar motivación
+            const motivaciones = document.querySelectorAll('input[name="motivacion"]:checked');
+            if (motivaciones.length === 0) {
+                alert('Por favor selecciona al menos una motivación');
+                return;
+            }
+
+            try {
+                // Obtener datos
+                const nombre = document.getElementById('nombre').value;
+                const dni = document.getElementById('dni').value;
+                const email = document.getElementById('email').value;
+                const whatsapp = document.getElementById('whatsapp').value;
+                const fecha = document.getElementById('fecha_nacimiento').value;
+                const ciudad = document.getElementById('ciudad').value;
+                
+                const motivacionesTexto = Array.from(motivaciones).map(m => m.value).join(', ');
+                const motivacionOtro = document.getElementById('motivacion_otro_texto').value;
+                const expectativas = document.getElementById('expectativas').value;
+                
+                const salud = document.getElementById('condicion_salud').value;
+                const alergias = document.getElementById('alergias').value;
+                
+                const emerNombre = document.getElementById('emergencia_nombre').value;
+                const emerTel = document.getElementById('emergencia_telefono').value;
+                const emerRel = document.getElementById('emergencia_relacion').value;
+                
+                const comoEnteraste = document.getElementById('como_enteraste').value;
+                const quienRecomendo = document.getElementById('quien_recomendo').value;
+                const comentarios = document.getElementById('comentarios').value;
+
+                // Crear PDF usando jsPDF
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                let y = 20;
+                
+                // Encabezado
+                doc.setFillColor(30, 58, 95);
+                doc.rect(0, 0, 210, 40, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(22);
+                doc.text('DESPERTAR EN ALTAMAR', 105, 20, { align: 'center' });
+                doc.setFontSize(12);
+                doc.text('Registro de Participante', 105, 30, { align: 'center' });
+                
+                y = 50;
+                doc.setTextColor(0, 0, 0);
+                
+                // Datos personales
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('DATOS PERSONALES', 20, y);
+                y += 10;
+                
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                doc.text('Nombre: ' + nombre, 20, y);
+                y += 6;
+                doc.text('DNI: ' + dni, 20, y);
+                y += 6;
+                doc.text('Email: ' + email, 20, y);
+                y += 6;
+                doc.text('WhatsApp: ' + whatsapp, 20, y);
+                y += 6;
+                doc.text('Fecha nacimiento: ' + fecha, 20, y);
+                y += 6;
+                doc.text('Ciudad: ' + ciudad, 20, y);
+                y += 12;
+                
+                // Motivación
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('MOTIVACION', 20, y);
+                y += 10;
+                
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                const motivacionLines = doc.splitTextToSize(motivacionesTexto, 170);
+                doc.text(motivacionLines, 20, y);
+                y += motivacionLines.length * 6 + 6;
+                
+                if (motivacionOtro) {
+                    const otroLines = doc.splitTextToSize('Otro: ' + motivacionOtro, 170);
+                    doc.text(otroLines, 20, y);
+                    y += otroLines.length * 6 + 6;
+                }
+                
+                if (expectativas) {
+                    const expLines = doc.splitTextToSize('Expectativas: ' + expectativas, 170);
+                    doc.text(expLines, 20, y);
+                    y += expLines.length * 6 + 10;
+                } else {
+                    y += 6;
+                }
+                
+                // Salud
+                if (y > 250) {
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('INFORMACION DE SALUD', 20, y);
+                y += 10;
+                
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                const saludLines = doc.splitTextToSize('Condicion: ' + salud, 170);
+                doc.text(saludLines, 20, y);
+                y += saludLines.length * 6 + 6;
+                doc.text('Alergias: ' + alergias, 20, y);
+                y += 12;
+                
+                // Emergencia
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('CONTACTO DE EMERGENCIA', 20, y);
+                y += 10;
+                
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                doc.text('Nombre: ' + emerNombre, 20, y);
+                y += 6;
+                doc.text('Telefono: ' + emerTel, 20, y);
+                y += 6;
+                doc.text('Relacion: ' + emerRel, 20, y);
+                y += 12;
+                
+                // Adicional
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('INFORMACION ADICIONAL', 20, y);
+                y += 10;
+                
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                doc.text('Como se entero: ' + comoEnteraste, 20, y);
+                y += 6;
+                if (quienRecomendo) {
+                    doc.text('Recomendado por: ' + quienRecomendo, 20, y);
+                    y += 6;
+                }
+                if (comentarios) {
+                    y += 2;
+                    const comLines = doc.splitTextToSize('Comentarios: ' + comentarios, 170);
+                    doc.text(comLines, 20, y);
+                    y += comLines.length * 6;
+                }
+                
+                // Footer
+                if (y > 250) {
+                    doc.addPage();
+                    y = 20;
+                } else {
+                    y = 270;
+                }
+                
+                doc.setFillColor(30, 58, 95);
+                doc.rect(0, y, 210, 27, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(10);
+                doc.text('Despertar en Altamar', 105, y + 8, { align: '
